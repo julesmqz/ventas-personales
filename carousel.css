@@ -1,0 +1,98 @@
+/* Contenedor principal del carrusel */
+.carousel-container {
+    width: 90%; /* Ancho responsivo */
+    max-width: 800px; /* Ancho máximo para pantallas grandes */
+    margin: 20px auto;
+    overflow: hidden; /* Oculta las imágenes que no están en la vista */
+    position: relative;
+    border: 5px solid #007bff;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    background-color: #ffffff;
+}
+
+/* Contenedor de las diapositivas, usa flexbox para alinearlas horizontalmente */
+.carousel-slide {
+    display: flex;
+    transition: transform 0.6s ease-in-out; /* Transición suave para el deslizamiento */
+}
+
+/* Cada diapositiva individual */
+.slide {
+    min-width: 100%; /* Cada diapositiva ocupa el 100% del ancho del contenedor */
+    box-sizing: border-box; /* Incluye padding y borde en el ancho */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /* Espacio alrededor de la imagen */
+}
+
+/* Estilos para las imágenes dentro de las diapositivas */
+.slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 500px; /* Altura máxima para evitar imágenes muy grandes */
+    object-fit: contain; /* Asegura que la imagen se ajuste sin recortarse */
+    border-radius: 10px;
+    cursor: pointer; /* Indica que la imagen es clickeable para pantalla completa */
+    transition: transform 0.2s ease-in-out;
+}
+
+.slide img:hover {
+    transform: scale(1.02); /* Pequeño efecto al pasar el ratón */
+}
+
+/* Botones de navegación (anterior y siguiente) */
+.prev-button, .next-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6); /* Fondo semitransparente */
+    color: white;
+    border: none;
+    padding: 15px 18px;
+    cursor: pointer;
+    font-size: 1.5em;
+    border-radius: 50%; /* Botones redondos */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    z-index: 10; /* Asegura que estén por encima de las imágenes */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.prev-button:hover, .next-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-button {
+    left: 15px;
+}
+
+.next-button {
+    right: 15px;
+}
+
+/* Contenedor para la imagen en pantalla completa */
+.fullscreen-image-container {
+    display: none; /* Oculto por defecto */
+    position: fixed; /* Fijo en la ventana de visualización */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Fondo oscuro semitransparente */
+    z-index: 1000; /* Asegura que esté por encima de todo */
+    justify-content: center; /* Centra la imagen horizontalmente */
+    align-items: center; /* Centra la imagen verticalmente */
+    cursor: pointer; /* Indica que se puede cerrar al hacer clic */
+}
+
+/* Imagen dentro del contenedor de pantalla completa */
+.fullscreen-image {
+    max-width: 95%; /* Máximo ancho */
+    max-height: 95%; /* Máxima altura */
+    object-fit: contain; /* Ajusta la imagen sin recortar */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Productos en Venta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Neutral Tech -->
+    <!-- Application Structure Plan: The homepage is designed as a central hub for all product listings. It features a simple header and a grid-based main section where each product is represented by an interactive card. This structure was chosen for easy navigation and visual organization, allowing users to quickly see all available products and click through to their respective detailed pages. -->
+    <!-- Visualization & Content Choices: 
+    - Product Cards: (Goal: Inform/Organize) -> Grid of clickable cards. (Method: HTML/CSS). (Interaction: Click to navigate). (Justification: Provides a clear overview and direct access to each product's details).
+    - Icons: (Goal: Visual Aid) -> Unicode characters. (Method: HTML). (Justification: Simple, fast-loading visual cues for each product type).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Mis Productos en Venta</h1>
+            <p class="mt-4 text-lg text-gray-600">Explora la variedad de artículos seminuevos disponibles.</p>
+        </header>
+
+        <section id="product-listings" class="mb-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: HUAWEI MateBook E (11ª Gen) -->
+                <a href="matebook-e.html" class="relative block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="absolute -top-3 -right-3 bg-gray-800 text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg">
+                        Vendido
+                    </div>
+                    <div class="text-6xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold text-gray-900">HUAWEI MateBook E (11ª Gen)</h3>
+                    <p class="text-sm text-gray-500 mt-2">Tableta 2-en-1</p>
+                    <p class="text-xs text-gray-400 mt-1">Desde $9,800 MXN</p>
+                </a>
+
+                <!-- Card 2: HUAWEI MatePad 10.4 Pulgadas WiFi6 -->
+                <a href="matepad-2022.html" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="text-6xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold text-gray-900">HUAWEI MatePad 10.4 (WiFi6)</h3>
+                    <p class="text-sm text-gray-500 mt-2">Tableta con HarmonyOS</p>
+                    <p class="text-xs text-gray-400 mt-1">Desde $3,000 MXN</p>
+                </a>
+
+                <!-- Card 3: HUAWEI MateBook D 16 AMD R5 -->
+                <a href="matebook-amd.html" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="text-6xl mb-4">🖥️</div>
+                    <h3 class="text-xl font-bold text-gray-900">HUAWEI MateBook D 16 (AMD R5)</h3>
+                    <p class="text-sm text-gray-500 mt-2">Laptop potente</p>
+                    <p class="text-xs text-gray-400 mt-1">Desde $9,000 MXN</p>
+                </a>
+
+                <!-- Card 4: Audífonos Sony Bluetooth de Diadema -->
+                <a href="sony-audifonos.html" class="relative block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="absolute -top-3 -right-3 bg-gray-800 text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg">
+                        Vendido
+                    </div>
+                    <div class="text-6xl mb-4">🎧</div>
+                    <h3 class="text-xl font-bold text-gray-900">Audífonos Sony Bluetooth</h3>
+                    <p class="text-sm text-gray-500 mt-2">De diadema</p>
+                    <p class="text-xs text-gray-400 mt-1">$300 MXN</p>
+                </a>
+
+                <!-- Card 5: Adaptador Apple USB-C Digital AV Multiport -->
+                <a href="adaptador-mac.html" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="text-6xl mb-4">🔌</div>
+                    <h3 class="text-xl font-bold text-gray-900">Adaptador Apple USB-C</h3>
+                    <p class="text-sm text-gray-500 mt-2">Digital AV Multiport</p>
+                    <p class="text-xs text-gray-400 mt-1">Desde $900 MXN</p>
+                </a>
+
+                <!-- Card 6: Mouse HP Dual Mode Silver -->
+                <a href="mouse-hp.html" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="text-6xl mb-4">🖱️</div>
+                    <h3 class="text-xl font-bold text-gray-900">Mouse HP Dual Mode</h3>
+                    <p class="text-sm text-gray-500 mt-2">Plateado</p>
+                    <p class="text-xs text-gray-400 mt-1">Desde $500 MXN</p>
+                </a>
+
+                <!-- Card 7: Logitech K375s - Teclado Inalámbrico Multidispositivo -->
+                <a href="teclado-logitech.html" class="relative block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="absolute -top-3 -right-3 bg-gray-800 text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg">
+                        Vendido
+                    </div>
+                    <div class="text-6xl mb-4">⌨️</div>
+                    <h3 class="text-xl font-bold text-gray-900">Teclado Logitech K375s</h3>
+                    <p class="text-sm text-gray-500 mt-2">Multidispositivo</p>
+                    <p class="text-xs text-gray-400 mt-1">$500 MXN</p>
+                </a>
+
+                <!-- Card 8: Macally Soporte Vertical para Computadora Portátil -->
+                <a href="macally-base.html" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 text-center">
+                    <div class="text-6xl mb-4">📦</div>
+                    <h3 class="text-xl font-bold text-gray-900">Macally Soporte Vertical</h3>
+                    <p class="text-sm text-gray-500 mt-2">Para laptop</p>
+                    <p class="text-xs text-gray-400 mt-1">$300 MXN</p>
+                </a>
+
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="text-center py-6">
+        <p class="text-gray-500">Página de inicio de productos en venta.</p>
+    </footer>
+
+</body>
+</html>

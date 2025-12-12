@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta: HUAWEI MateBook E (11ª Gen) con Accesorios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="carousel.css" rel="stylesheet" />
+    <!-- Chosen Palette: Neutral Tech -->
+    <!-- Application Structure Plan: The SPA is designed as a single-page interactive landing page to explore the sale of a used tablet. The structure avoids a static list format by breaking content into thematic, interactive sections: 1) A main product viewer to explore specs and accessories interactively. 2) A versatility showcase to highlight the 2-in-1 capabilities. 3) A dynamic image gallery/carousel placeholder. 4) Clear payment options. This structure was chosen to engage a potential buyer, clearly showcase the product, facilitate visual inspection, and provide straightforward purchasing details, making the offer more compelling than a standard text-based ad. -->
+    <!-- Visualization & Content Choices: 
+    - Product Specs: (Goal: Organize) -> Interactive grid with clickable icons. (Method: HTML/CSS/JS). (Interaction: Click to show details). (Justification: Reduces clutter, engages user).
+    - Versatility: (Goal: Inform/Showcase) -> Two-column layout with toggle buttons. (Method: HTML/CSS/JS). (Interaction: Buttons update content panel). (Justification: Clearly demonstrates the product's dual functionality).
+    - Image Gallery: (Goal: Inform/Visualize) -> Placeholder for a carousel. (Method: HTML/CSS/JS - future implementation). (Interaction: User will navigate through images). (Justification: Allows visual inspection of product condition).
+    - Payment Options: (Goal: Inform) -> Clear, concise text blocks. (Method: HTML/CSS). (Justification: Provides direct purchasing information).
+    - Icons: (Goal: Visual Aid) -> Unicode characters. (Method: HTML). (Justification: No external assets, fast loading).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .tab-active {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background-color: #eff6ff;
+        }
+
+        .tab-inactive {
+            border-color: #d1d5db;
+            color: #4b5563;
+        }
+
+        .content-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<main class="container mx-auto px-4 py-8 md:py-12">
+
+    <header class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900">HUAWEI MateBook E (11ª Gen)</h1>
+        <p class="mt-4 text-lg text-gray-600">Una oportunidad única. Tableta 2-en-1 con paquete completo de
+            accesorios.</p>
+    </header>
+
+    <section id="interactive-viewer" class="mb-16">
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">Visor Interactivo del Producto</h2>
+            <p class="text-center text-gray-500 mb-8">Haz clic en cada componente para ver sus detalles. El paquete
+                incluye todo lo que necesitas para trabajar y crear.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div id="details-panel" class="bg-gray-100 p-6 rounded-lg min-h-[250px] content-fade-in">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button data-target="tablet"
+                            class="component-tab tab-active p-4 rounded-lg border-2 flex flex-col items-center justify-center space-y-2 transition-all duration-200">
+                        <span class="text-4xl">💻</span>
+                        <span class="font-semibold">Tableta</span>
+                    </button>
+                    <button data-target="keyboard"
+                            class="component-tab tab-inactive p-4 rounded-lg border-2 flex flex-col items-center justify-center space-y-2 transition-all duration-200">
+                        <span class="text-4xl">⌨️</span>
+                        <span class="font-semibold">Funda Teclado</span>
+                    </button>
+                    <button data-target="pencil"
+                            class="component-tab tab-inactive p-4 rounded-lg border-2 flex flex-col items-center justify-center space-y-2 transition-all duration-200">
+                        <span class="text-4xl">✏️</span>
+                        <span class="font-semibold">Lápiz Óptico</span>
+                    </button>
+                    <button data-target="mouse"
+                            class="component-tab tab-inactive p-4 rounded-lg border-2 flex flex-col items-center justify-center space-y-2 transition-all duration-200">
+                        <span class="text-4xl">🖱️</span>
+                        <span class="font-semibold">Mouse</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="versatility" class="mb-16">
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">Versatilidad Total</h2>
+            <p class="text-center text-gray-500 mb-8">Más que una tableta, una estación de trabajo completa. Cambia
+                entre modos con un solo gesto gracias a sus accesorios.</p>
+            <div class="flex justify-center mb-6 gap-4">
+                <button id="mode-laptop" class="mode-btn tab-active px-6 py-2 rounded-full font-semibold transition">
+                    Modo Laptop
+                </button>
+                <button id="mode-tablet" class="mode-btn tab-inactive px-6 py-2 rounded-full font-semibold transition">
+                    Modo Creatividad/Entretenimiento
+                </button>
+            </div>
+            <div id="versatility-content" class="bg-gray-100 p-6 rounded-lg min-h-[200px] text-center content-fade-in">
+            </div>
+        </div>
+    </section>
+
+    <section id="product-images" class="mb-16">
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">Galería de Imágenes</h2>
+            <p class="text-center text-gray-500 mb-8">Explora el producto en detalle. Aquí podrás ver imágenes de la
+                tableta y sus accesorios.</p>
+            <div class="carousel-container">
+            <div class="carousel-slide">
+                <div class="slide"><img src="imgs/matebook-e-1.jpg"></div>
+                <div class="slide"><img src="imgs/matebook-e-2.jpg"></div>
+                <div class="slide"><img src="imgs/matebook-e-3.jpg"></div>
+                <div class="slide"><img src="imgs/matebook-e-4.jpg"></div>
+                <div class="slide"><img src="imgs/matebook-e-5.jpg"></div>
+                <div class="slide"><img src="imgs/matebook-e-6.jpg"></div>
+                <div class="slide"><img src="imgs/matebook-e-7.jpg"></div>
+            </div>
+            <button class="prev-button">&#10094;</button>
+            <button class="next-button">&#10095;</button>
+        </div>
+
+        <!-- Contenedor para la imagen en pantalla completa (inicialmente oculto) -->
+        <div class="fullscreen-image-container" id="fullscreen-container">
+            <img src="" alt="Imagen en pantalla completa" class="fullscreen-image" id="fullscreen-image">
+        </div>
+        </div>
+    </section>
+
+<!--    <section id="payment-options" class="mb-16">-->
+<!--        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">-->
+<!--            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">Opciones de Pago</h2>-->
+<!--            <p class="text-center text-gray-500 mb-8">Elige la opción que mejor se adapte a ti para adquirir esta-->
+<!--                excelente tableta.</p>-->
+<!--            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">-->
+<!--                <div class="bg-green-50 p-6 rounded-lg text-center border-2 border-green-300">-->
+<!--                    <h3 class="text-2xl font-bold text-green-700 mb-2">Opción 1: Pagos sin Intereses</h3>-->
+<!--                    <p class="text-4xl font-extrabold text-green-800 mb-4">$10,500 MXN</p>-->
+<!--                    <p class="text-lg text-gray-700">En 4 quincenas sin interés</p>-->
+<!--                    <p class="text-sm text-gray-500 mt-2">($2,625 MXN por quincena)</p>-->
+<!--                </div>-->
+<!--                <div class="bg-blue-50 p-6 rounded-lg text-center border-2 border-blue-300">-->
+<!--                    <h3 class="text-2xl font-bold text-blue-700 mb-2">Opción 2: Pago Único</h3>-->
+<!--                    <p class="text-4xl font-extrabold text-blue-800 mb-4">$9,800 MXN</p>-->
+<!--                    <p class="text-lg text-gray-700">En una sola exhibición</p>-->
+<!--                    <p class="text-sm text-gray-500 mt-2">¡Ahorra $700 MXN!</p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    <section id="contact-whatsapp">-->
+<!--        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">-->
+<!--            <div class="text-center">-->
+<!--                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">¿Te interesa?</h2>-->
+<!--                <p class="text-gray-600 mb-6">Los precios son negociables, contáctame en WhatsApp</p>-->
+<!--                <a href="https://wa.me/5539284191?text=Me%20interesa%20HUAWEI%20MateBook%20E%20(11%C2%AA%20Gen)%20con%20Accesorios"-->
+<!--                   class="inline-flex items-center justify-center px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg transition duration-200">-->
+<!--                    <span class="text-2xl mr-2">💬</span>-->
+<!--                    Contactar por WhatsApp-->
+<!--                </a>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+    <section id="sold-notice" class="mb-16">
+        <div class="bg-gray-800 rounded-xl shadow-lg p-6 md:p-8">
+            <div class="text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">¡VENDIDO!</h2>
+                <p class="text-gray-300 text-lg mb-6">Este artículo ya no está disponible para la venta.</p>
+                <div class="inline-flex items-center justify-center px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg">
+                    <span class="text-2xl mr-2">✓</span>
+                    Producto Vendido
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="text-center py-6">
+    <p class="text-gray-500">Aplicación interactiva generada para facilitar la venta.</p>
+</footer>
+<script src="carousel.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const productData = {
+            tablet: {
+                title: 'Tableta HUAWEI MateBook E',
+                details: [
+                    '<strong>Procesador:</strong> Intel® Core™ i3 de 11ª generación',
+                    '<strong>Memoria RAM:</strong> 8 GB',
+                    '<strong>Almacenamiento:</strong> 128 GB SSD',
+                    '<strong>Sistema Operativo:</strong> Windows 11 Home',
+                    '<strong>Pantalla:</strong> 12.6" OLED Real Colour FullView Display',
+                    '<strong>Condición:</strong> Seminueva, en muy buenas condiciones'
+                ]
+            },
+            keyboard: {
+                title: 'Funda Teclado original HUAWEI',
+                details: [
+                    '<strong>Tipo:</strong> Teclado completo con trackpad',
+                    '<strong>Conexión:</strong> Magnética, sin necesidad de carga',
+                    '<strong>Función:</strong> Protege y convierte en laptop',
+                    '<strong>Material:</strong> Acabado premium',
+                    '<strong>Condición:</strong> Como nuevo'
+                ]
+            },
+            pencil: {
+                title: 'Lápiz Óptico HUAWEI M-Pencil de 2ª Generación',
+                details: [
+                    '<strong>Precisión:</strong> Alta sensibilidad a la presión',
+                    '<strong>Uso:</strong> Ideal para dibujar, tomar notas, diseñar',
+                    '<strong>Carga:</strong> Magnética, se adhiere a la tableta',
+                    '<strong>Compatibilidad:</strong> Perfecta con MateBook E',
+                    '<strong>Condición:</strong> Excelente estado, poco uso'
+                ]
+            },
+            mouse: {
+                title: 'Mouse Inalámbrico HUAWEI',
+                details: [
+                    '<strong>Conexión:</strong> Bluetooth, sin cables',
+                    '<strong>Diseño:</strong> Ergonómico y portátil',
+                    '<strong>Función:</strong> Mejora la productividad en modo laptop',
+                    '<strong>Batería:</strong> Larga duración',
+                    '<strong>Condición:</strong> Excelente estado'
+                ]
+            }
+        };
+
+        const versatilityData = {
+            laptop: {
+                icon: '💼',
+                title: 'Modo Productividad',
+                uses: [
+                    'Ideal para trabajo de oficina y estudio',
+                    'Navegación web avanzada y multitarea',
+                    'Videollamadas y presentaciones profesionales',
+                    'Edición de documentos y hojas de cálculo'
+                ]
+            },
+            tablet: {
+                icon: '🎨',
+                title: 'Modo Creatividad y Entretenimiento',
+                uses: [
+                    'Consumo de contenido multimedia en pantalla OLED',
+                    'Dibujo digital y toma de notas con M-Pencil',
+                    'Lectura inmersiva de libros y revistas',
+                    'Juegos casuales y navegación intuitiva'
+                ]
+            }
+        };
+
+        const detailsPanel = document.getElementById('details-panel');
+        const componentTabs = document.querySelectorAll('.component-tab');
+        const versatilityContent = document.getElementById('versatility-content');
+        const modeButtons = document.querySelectorAll('.mode-btn');
+
+        function updateDetailsPanel(target) {
+            const data = productData[target];
+            if (!data) return;
+
+            detailsPanel.innerHTML = '';
+            detailsPanel.classList.remove('content-fade-in');
+            void detailsPanel.offsetWidth;
+            detailsPanel.classList.add('content-fade-in');
+
+            let content = `<h3 class="text-xl font-bold mb-4">${data.title}</h3><ul class="space-y-2 text-gray-700">`;
+            data.details.forEach(detail => {
+                content += `<li>✔️ ${detail}</li>`;
+            });
+            content += '</ul>';
+            detailsPanel.innerHTML = content;
+        }
+
+        function updateVersatilityContent(mode) {
+            const data = versatilityData[mode];
+            if (!data) return;
+
+            versatilityContent.innerHTML = '';
+            versatilityContent.classList.remove('content-fade-in');
+            void versatilityContent.offsetWidth;
+            versatilityContent.classList.add('content-fade-in');
+
+            let content = `<div class="text-6xl mb-4">${data.icon}</div><h3 class="text-xl font-bold mb-4">${data.title}</h3><ul class="space-y-2 text-gray-600 list-inside list-disc">`;
+            data.uses.forEach(use => {
+                content += `<li>${use}</li>`;
+            });
+            content += `</ul>`;
+            versatilityContent.innerHTML = content;
+        }
+
+        componentTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                componentTabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.classList.add('tab-inactive');
+                });
+                tab.classList.add('tab-active');
+                tab.classList.remove('tab-inactive');
+                updateDetailsPanel(tab.dataset.target);
+            });
+        });
+
+        modeButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                modeButtons.forEach(btn => {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                });
+                e.currentTarget.classList.add('tab-active');
+                e.currentTarget.classList.remove('tab-inactive');
+                updateVersatilityContent(e.currentTarget.id.replace('mode-', ''));
+            });
+        });
+
+        updateDetailsPanel('tablet');
+        updateVersatilityContent('laptop');
+
+        // Removed Chart.js and slider related code as per user request.
+
+    });
+</script>
+</body>
+</html>
